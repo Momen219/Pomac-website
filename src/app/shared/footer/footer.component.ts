@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { filter, map } from 'rxjs/operators';
@@ -11,8 +11,9 @@ import { AppService } from 'src/app/app.service';
   encapsulation: ViewEncapsulation.None,
 })
 export class FooterComponent implements OnInit {
-  setting: any;
+  @Input() setting: any;
   show: boolean = false;
+  loading: boolean = true;
   url: string;
   constructor(
     private service: AppService,
@@ -27,20 +28,17 @@ export class FooterComponent implements OnInit {
         this.url = urll[3];
       });
   }
-
   ngOnInit(): void {
-    setTimeout(() => {
-      this.service
-        .setting()
-        .pipe(map((res) => res['data']))
-        .subscribe((setting) => {
-          this.setting = setting;
-          this.show = true;
-        });
+    this.service.getDataFetched().subscribe((loading) => {
+      this.loading = loading;
     });
+    console.log(this.setting, 'artarar');
+
+    if (this.setting) {
+      this.show = true;
+    }
   }
   // scrollToClassName(className: string) {
-
   //   console.log(className)
   //   this.service.setScroll(className)
   // }

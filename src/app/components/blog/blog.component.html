@@ -1,146 +1,147 @@
-<section class="mt-5 blogs">
-  <div class="container">
-    <div class="row">
-      <div class="col-12">
-        <h1 class="fw-bold mt-5" style="font-size: 32px">التصنيفات الرئيسية</h1>
-      </div>
-      <div class="col-12">
-        <button
-          class="btn category-btn"
-          [ngClass]="activeId == null ? 'active' : ''"
-          (click)="changeCategory(null)"
-        >
-          <svg
-            width="15"
-            height="18"
-            viewBox="0 0 15 18"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M8.875 11.5087C8.87505 11.655 8.82379 11.7967 8.73014 11.9091C8.63649 12.0215 8.50639 12.0974 8.3625 12.1237L8.25 12.1337H4.5C4.34382 12.134 4.19319 12.0758 4.07777 11.9706C3.96235 11.8654 3.89052 11.7208 3.87641 11.5652C3.86229 11.4097 3.90693 11.2545 4.00152 11.1302C4.09612 11.0059 4.23382 10.9216 4.3875 10.8938L4.5 10.8837H8.25C8.41576 10.8837 8.57473 10.9496 8.69194 11.0668C8.80915 11.184 8.875 11.343 8.875 11.5087ZM8.3625 8.365C8.51618 8.33717 8.65388 8.25282 8.74848 8.12854C8.84307 8.00426 8.88771 7.84907 8.87359 7.69353C8.85948 7.53798 8.78764 7.39336 8.67223 7.28814C8.55681 7.18291 8.40618 7.12471 8.25 7.125H4.5L4.3875 7.135C4.23382 7.16283 4.09612 7.24718 4.00152 7.37146C3.90693 7.49574 3.86229 7.65093 3.87641 7.80647C3.89052 7.96202 3.96235 8.10664 4.07777 8.21186C4.19319 8.31709 4.34382 8.37529 4.5 8.375H8.25L8.3625 8.365ZM8.875 3.99C8.87534 4.1365 8.82421 4.27846 8.73054 4.39109C8.63687 4.50373 8.5066 4.57988 8.3625 4.60625L8.25 4.61625H4.5C4.34382 4.61654 4.19319 4.55834 4.07777 4.45311C3.96235 4.34789 3.89052 4.20327 3.87641 4.04772C3.86229 3.89218 3.90693 3.73699 4.00152 3.61271C4.09612 3.48843 4.23382 3.40408 4.3875 3.37625L4.5 3.36625H8.25C8.41576 3.36625 8.57473 3.4321 8.69194 3.54931C8.80915 3.66652 8.875 3.82424 8.875 3.99ZM0.75 2.39375C0.75 1.21 1.70875 0.25 2.89125 0.25H9.85875C11.0412 0.25 12 1.21 12 2.3925V13.1075C12 14.2913 11.0412 15.25 9.85875 15.25H2.89125C2.32324 15.2497 1.77861 15.0238 1.37708 14.622C0.975555 14.2203 0.75 13.6755 0.75 13.1075V2.39375ZM9.85875 1.5H2.89125C2.65476 1.50033 2.42807 1.59451 2.26097 1.76185C2.09386 1.92919 2 2.15601 2 2.3925V13.1075C2 13.6013 2.4 14 2.89125 14H9.85875C10.35 14 10.75 13.6 10.75 13.1075V2.3925C10.75 2.15601 10.6561 1.92919 10.489 1.76185C10.3219 1.59451 10.0952 1.50033 9.85875 1.5ZM13.25 12.75V2.96C13.9888 3.31 14.5 4.06375 14.5 4.9375V13.0125C14.5 14.269 14.0009 15.474 13.1124 16.3624C12.224 17.2509 11.019 17.75 9.7625 17.75H4.5C4.16848 17.75 3.85054 17.6183 3.61612 17.3839C3.3817 17.1495 3.25 16.8315 3.25 16.5H9.5C10.4946 16.5 11.4484 16.1049 12.1517 15.4017C12.8549 14.6984 13.25 13.7446 13.25 12.75Z"
-              fill="#2D5EE6"
-            />
-          </svg>
-          كل التصنيفات
-        </button>
-        <button
-          class="btn category-btn"
-          (click)="changeCategory(item.id)"
-          *ngFor="let item of categories"
-          [ngClass]="activeId == item.id ? 'active' : ''"
-        >
-          <img
-            src="{{ baseURL }}/{{ item.icon }}"
-            alt=""
-            class="ms-2 rounded-circle"
-            (error)="onErrorSvg($event)"
-          />{{ item.name_AR }}
-        </button>
-      </div>
-    </div>
-    <div class="row" *ngIf="!show">
-      <div
-        class="col-lg-4 project"
-        *ngFor="let item of [].constructor(6); let i = index"
-      >
-        <div class="ph-item" style="border: none">
-          <div class="ph-col-12">
-            <div class="ph-picture" style="min-height: 300px"></div>
-            <div class="ph-row">
-              <div class="ph-col-2 empty big"></div>
-              <div class="ph-col-10 big"></div>
-              <div class="ph-col-8 empty"></div>
-              <div class="ph-col-4"></div>
-              <div class="ph-col-6 empty"></div>
-              <div class="ph-col-6"></div>
-
-              <div class="ph-col-12"></div>
-            </div>
-          </div>
+<div *ngIf="!loading">
+  <section class="mt-5 blogs">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <h1 class="fw-bold mt-5" style="font-size: 32px">
+            التصنيفات الرئيسية
+          </h1>
         </div>
-      </div>
-    </div>
 
-    <div class="row my-5" *ngIf="show" style="min-height: 50vh">
-      <div class="col-lg-4" *ngFor="let project of blogs; let index = index">
-        <div
-          (click)="router_details(project)"
-          class="card mb-5"
-          data-aos="zoom-in"
-          data-aos-offset="120"
-          data-aos-easing="ease-in-sine"
-          data-aos-duration="600"
-          style="
-            width: 100%;
-            direction: rtl;
-            position: relative;
-            cursor: pointer;
-          "
-        >
-          <span
-            *ngIf="project.stage == 'coming_soon'"
-            style="position: absolute; top: 20px; right: 20px"
-          >
-            <svg
-              width="88"
-              height="45"
-              viewBox="0 0 88 45"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
+        <div class="col-12">
+          <div class="category-scroll-wrapper d-flex gap-2 pb-2">
+            <button
+              class="btn category-btn flex-shrink-0"
+              [ngClass]="activeId == null ? 'active' : ''"
+              (click)="changeCategory(0)"
             >
-              <rect width="88" height="45" rx="8" fill="#FFF3EB" />
-              <path
-                d="M25.6291 11.68L26.2291 10.38L30.4891 9.62L29.8891 10.9L25.6291 11.68ZM25.2891 13.7L25.8891 12.42L30.1691 11.64L29.5691 12.92L25.2891 13.7ZM30.1784 29C29.0184 29 28.1251 28.6267 27.4984 27.88C26.9651 27.24 26.6984 26.4267 26.6984 25.44V17.02L28.4184 16.1V25.38C28.4184 26.7133 29.0718 27.38 30.3784 27.38H31.6984V29H30.1784ZM37.4498 27.38H38.7698V29H37.2498C36.1432 29 35.2698 28.6467 34.6298 27.94C33.9898 28.6467 33.1165 29 32.0098 29H30.4898V27.38H31.8098C33.1165 27.38 33.7698 26.7133 33.7698 25.38V21.24L35.4898 20.32V25.38C35.4898 26.7133 36.1432 27.38 37.4498 27.38ZM34.5098 31C35.1498 31 35.4698 31.3267 35.4698 31.98C35.4698 32.6467 35.1498 32.98 34.5098 32.98C33.8565 32.98 33.5298 32.6467 33.5298 31.98C33.5298 31.3267 33.8565 31 34.5098 31ZM37.5602 29V27.38H38.8802C40.1868 27.38 40.8402 26.7133 40.8402 25.38V21.24L42.5602 20.32V25.44C42.5602 26.5733 42.2202 27.4667 41.5402 28.12C40.9135 28.7067 40.0935 29 39.0802 29H37.5602ZM38.6202 32.98C37.9668 32.98 37.6402 32.6467 37.6402 31.98C37.6402 31.3267 37.9668 31 38.6202 31C39.2602 31 39.5802 31.3267 39.5802 31.98C39.5802 32.6467 39.2602 32.98 38.6202 32.98ZM41.1602 32.98C40.5068 32.98 40.1802 32.6467 40.1802 31.98C40.1802 31.3267 40.5068 31 41.1602 31C41.8002 31 42.1202 31.3267 42.1202 31.98C42.1202 32.6467 41.8002 32.98 41.1602 32.98ZM52.3602 27.38H53.6802V29H52.1602C51.4802 29 50.8935 28.8667 50.4002 28.6C50.2802 29.92 49.8202 30.9733 49.0202 31.76C48.2868 32.48 47.3668 32.84 46.2602 32.84C45.4602 32.84 44.6802 32.64 43.9202 32.24V30.74C44.6002 31.1133 45.2802 31.3 45.9602 31.3C46.8135 31.3 47.4802 31.0133 47.9602 30.44C48.4402 29.8667 48.6802 29.0733 48.6802 28.06V21.24L50.4002 20.32V20.34L50.4202 20.32V25.78C50.5402 26.8467 51.1868 27.38 52.3602 27.38ZM57.702 18.04C57.0487 18.04 56.722 17.7067 56.722 17.04C56.722 16.3867 57.0487 16.06 57.702 16.06C58.342 16.06 58.662 16.3867 58.662 17.04C58.662 17.7067 58.342 18.04 57.702 18.04ZM60.242 18.04C59.5887 18.04 59.262 17.7067 59.262 17.04C59.262 16.3867 59.5887 16.06 60.242 16.06C60.882 16.06 61.202 16.3867 61.202 17.04C61.202 17.7067 60.882 18.04 60.242 18.04ZM52.482 29V27.38H56.082C55.4687 26.7 55.162 25.7533 55.162 24.54C55.162 23.0867 55.542 21.9533 56.302 21.14C56.9687 20.42 57.8554 20.06 58.962 20.06C60.0954 20.06 60.9754 20.4133 61.602 21.12C62.1354 21.7467 62.402 22.5667 62.402 23.58V25.48C62.3887 26.5867 62.062 27.46 61.422 28.1C60.7954 28.7 59.962 29 58.922 29H52.482ZM60.682 23.66C60.682 22.3267 60.1087 21.66 58.962 21.66C58.3087 21.66 57.7954 21.9133 57.422 22.42C57.0487 22.9133 56.862 23.6067 56.862 24.5C56.862 25.38 57.042 26.08 57.402 26.6C57.762 27.12 58.242 27.38 58.842 27.38C60.0687 27.38 60.682 26.74 60.682 25.46V23.66Z"
-                fill="#FF8636"
+              <!-- SVG هنا -->
+              كل التصنيفات
+            </button>
+
+            <button
+              class="btn category-btn flex-shrink-0"
+              (click)="changeCategory(item.id)"
+              *ngFor="let item of categories"
+              [ngClass]="activeId == item.id ? 'active' : ''"
+            >
+              <img
+                [src]="baseURL + '/' + item.icon"
+                alt=""
+                class="ms-2 rounded-circle"
+                (error)="onErrorSvg($event)"
               />
-            </svg>
-          </span>
-          <div class="bg-image position-relative">
-            <img
-              loading="lazy"
-              src="{{ baseURL }}/{{ project.image }}"
-              alt="POMAC"
-              class="card-img-top img"
-              style="width: 100%"
-              (error)="onError($event)"
-            />
-            <div class="overlay w-100 h-100 position-absolute">
-              <button class="btn bg-white text-primary">اقرأ المزيد</button>
-            </div>
-          </div>
-          <div class="card-body p-0">
-            <p
-              class="category badge"
-              style="text-align: start !important"
-              [style]="{
-                'background-color': project?.category?.color || '#d2ffff'
-              }"
-            >
-              {{ project?.category?.name_AR }}
-            </p>
-            <h5
-              class="card-title name fw-bold text-capitalize"
-              style="text-align: start !important"
-            >
-              {{ project.title }}
-            </h5>
-            <span class="date my-2 text-muted">
-              {{ project.created_at | date : "mediumDate" }}
-            </span>
+              {{ item.name_AR }}
+            </button>
           </div>
         </div>
       </div>
-      <div
-        class="col-12 d-flex justify-content-center align-items-center"
-        *ngIf="empty"
-      >
-        <h1 class="fw-bold mt-5" style="font-size: 32px; align-items: center">
-          لا يوجد مقالات في هذا القسم
-        </h1>
+      <div class="row" *ngIf="!show">
+        <div
+          class="col-lg-4 project"
+          *ngFor="let item of [].constructor(6); let i = index"
+        >
+          <div class="ph-item" style="border: none">
+            <div class="ph-col-12">
+              <div class="ph-picture" style="min-height: 300px"></div>
+              <div class="ph-row">
+                <div class="ph-col-2 empty big"></div>
+                <div class="ph-col-10 big"></div>
+                <div class="ph-col-8 empty"></div>
+                <div class="ph-col-4"></div>
+                <div class="ph-col-6 empty"></div>
+                <div class="ph-col-6"></div>
+                <div class="ph-col-12"></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="text-center my-5" *ngIf="currentPage < lastPage">
+
+      <div
+        class="row my-5"
+        *ngIf="show"
+        style="min-height: 50vh"
+        (scroll)="onScrollDiv($event)"
+      >
+        <div class="col-lg-4" *ngFor="let project of blogs; let index = index">
+          <div
+            (click)="router_details(project)"
+            class="card mb-5"
+            data-aos="zoom-in"
+            data-aos-offset="120"
+            data-aos-easing="ease-in-sine"
+            data-aos-duration="600"
+            style="
+              width: 100%;
+              direction: rtl;
+              position: relative;
+              cursor: pointer;
+            "
+          >
+            <span
+              *ngIf="project.stage == 'coming_soon'"
+              style="position: absolute; top: 20px; right: 20px"
+            >
+              <svg
+                width="88"
+                height="45"
+                viewBox="0 0 88 45"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect width="88" height="45" rx="8" fill="#FFF3EB" />
+                <path
+                  d="M25.6291 11.68L26.2291 10.38L30.4891 9.62L29.8891 10.9L25.6291 11.68ZM25.2891 13.7L25.8891 12.42L30.1691 11.64L29.5691 12.92L25.2891 13.7ZM30.1784 29C29.0184 29 28.1251 28.6267 27.4984 27.88C26.9651 27.24 26.6984 26.4267 26.6984 25.44V17.02L28.4184 16.1V25.38C28.4184 26.7133 29.0718 27.38 30.3784 27.38H31.6984V29H30.1784ZM37.4498 27.38H38.7698V29H37.2498C36.1432 29 35.2698 28.6467 34.6298 27.94C33.9898 28.6467 33.1165 29 32.0098 29H30.4898V27.38H31.8098C33.1165 27.38 33.7698 26.7133 33.7698 25.38V21.24L35.4898 20.32V25.38C35.4898 26.7133 36.1432 27.38 37.4498 27.38ZM34.5098 31C35.1498 31 35.4698 31.3267 35.4698 31.98C35.4698 32.6467 35.1498 32.98 34.5098 32.98C33.8565 32.98 33.5298 32.6467 33.5298 31.98C33.5298 31.3267 33.8565 31 34.5098 31ZM37.5602 29V27.38H38.8802C40.1868 27.38 40.8402 26.7133 40.8402 25.38V21.24L42.5602 20.32V25.44C42.5602 26.5733 42.2202 27.4667 41.5402 28.12C40.9135 28.7067 40.0935 29 39.0802 29H37.5602ZM38.6202 32.98C37.9668 32.98 37.6402 32.6467 37.6402 31.98C37.6402 31.3267 37.9668 31 38.6202 31C39.2602 31 39.5802 31.3267 39.5802 31.98C39.5802 32.6467 39.2602 32.98 38.6202 32.98ZM41.1602 32.98C40.5068 32.98 40.1802 32.6467 40.1802 31.98C40.1802 31.3267 40.5068 31 41.1602 31C41.8002 31 42.1202 31.3267 42.1202 31.98C42.1202 32.6467 41.8002 32.98 41.1602 32.98ZM52.3602 27.38H53.6802V29H52.1602C51.4802 29 50.8935 28.8667 50.4002 28.6C50.2802 29.92 49.8202 30.9733 49.0202 31.76C48.2868 32.48 47.3668 32.84 46.2602 32.84C45.4602 32.84 44.6802 32.64 43.9202 32.24V30.74C44.6002 31.1133 45.2802 31.3 45.9602 31.3C46.8135 31.3 47.4802 31.0133 47.9602 30.44C48.4402 29.8667 48.6802 29.0733 48.6802 28.06V21.24L50.4002 20.32V20.34L50.4202 20.32V25.78C50.5402 26.8467 51.1868 27.38 52.3602 27.38ZM57.702 18.04C57.0487 18.04 56.722 17.7067 56.722 17.04C56.722 16.3867 57.0487 16.06 57.702 16.06C58.342 16.06 58.662 16.3867 58.662 17.04C58.662 17.7067 58.342 18.04 57.702 18.04ZM60.242 18.04C59.5887 18.04 59.262 17.7067 59.262 17.04C59.262 16.3867 59.5887 16.06 60.242 16.06C60.882 16.06 61.202 16.3867 61.202 17.04C61.202 17.7067 60.882 18.04 60.242 18.04ZM52.482 29V27.38H56.082C55.4687 26.7 55.162 25.7533 55.162 24.54C55.162 23.0867 55.542 21.9533 56.302 21.14C56.9687 20.42 57.8554 20.06 58.962 20.06C60.0954 20.06 60.9754 20.4133 61.602 21.12C62.1354 21.7467 62.402 22.5667 62.402 23.58V25.48C62.3887 26.5867 62.062 27.46 61.422 28.1C60.7954 28.7 59.962 29 58.922 29H52.482ZM60.682 23.66C60.682 22.3267 60.1087 21.66 58.962 21.66C58.3087 21.66 57.7954 21.9133 57.422 22.42C57.0487 22.9133 56.862 23.6067 56.862 24.5C56.862 25.38 57.042 26.08 57.402 26.6C57.762 27.12 58.242 27.38 58.842 27.38C60.0687 27.38 60.682 26.74 60.682 25.46V23.66Z"
+                  fill="#FF8636"
+                />
+              </svg>
+            </span>
+            <div class="bg-image position-relative">
+              <img
+                loading="lazy"
+                src="{{ baseURL }}/{{ project.image }}"
+                alt="POMAC"
+                class="card-img-top img"
+                style="width: 100%"
+                (error)="onError($event)"
+              />
+              <div class="overlay w-100 h-100 position-absolute">
+                <button class="btn bg-white text-primary">اقرأ المزيد</button>
+              </div>
+            </div>
+            <div class="card-body p-0">
+              <p
+                class="category badge"
+                style="text-align: start !important"
+                [style]="{
+                  'background-color': project?.category?.color || '#d2ffff'
+                }"
+              >
+                {{ project?.category?.name_AR }}
+              </p>
+              <h5
+                class="card-title name fw-bold text-capitalize"
+                style="text-align: start !important"
+              >
+                {{ project.title }}
+              </h5>
+              <span class="date my-2 text-muted">
+                {{ project.created_at | date : "mediumDate" }}
+              </span>
+            </div>
+          </div>
+        </div>
+        <div
+          class="col-12 d-flex justify-content-center align-items-center"
+          *ngIf="empty"
+        >
+          <h1 class="fw-bold mt-5" style="font-size: 32px; align-items: center">
+            لا يوجد مقالات في هذا القسم
+          </h1>
+        </div>
+      </div>
+      <!-- <div class="text-center my-5" *ngIf="currentPage < lastPage">
       <a aria-labelledby="pomac" aria-label="pomac">
         <button
           (click)="loadMore()"
@@ -153,6 +154,7 @@
           عرض المزيد
         </button>
       </a>
+    </div> -->
     </div>
-  </div>
-</section>
+  </section>
+</div>

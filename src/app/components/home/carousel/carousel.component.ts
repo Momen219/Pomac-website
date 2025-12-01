@@ -2,6 +2,7 @@ import { AfterViewInit, Component, ViewChild } from '@angular/core';
 import Swiper from 'swiper';
 import { SwiperComponent } from 'swiper/angular';
 import SwiperCore, { Autoplay } from 'swiper';
+import { AppService } from 'src/app/app.service';
 
 SwiperCore.use([Autoplay]);
 
@@ -11,6 +12,7 @@ SwiperCore.use([Autoplay]);
   styleUrls: ['./carousel.component.scss'],
 })
 export class CarouselComponent {
+  loading: boolean = true;
   @ViewChild('techSwiper') techSwiper!: SwiperComponent;
   components: any[] = [
     {
@@ -68,6 +70,11 @@ export class CarouselComponent {
       image: 'assets/images/home/carousel/9.webp',
     },
   ];
+  constructor(private service: AppService) {
+    this.service.getDataFetched().subscribe((data) => {
+      this.loading = data;
+    });
+  }
   slideNext() {
     this.techSwiper.swiperRef.slidePrev();
   }

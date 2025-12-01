@@ -14,6 +14,7 @@ import { MatIconModule } from '@angular/material/icon';
 export class FaqComponent implements OnInit {
   selected: any = '';
   public items = [];
+  loading: boolean = true;
   show: boolean = false;
   constructor(
     private service: AppService,
@@ -23,22 +24,31 @@ export class FaqComponent implements OnInit {
   ngOnInit(): void {
     AOS.init();
     this.getTestimonials();
+    this.service.getDataFetched().subscribe((data: any) => {
+      this.loading = data;
+    });
   }
 
   getTestimonials() {
     this.spinner.show();
+    this.service.faqs().subscribe(
+      (home: any) => {
+        this.show = true;
+        this.items = home.data;
+        this.service.setDataFetched(false);
+        this.items.forEach((element: any) => {
+          return (element.show = false);
+        });
+        this.items[0].show = true;
+        console.log(this.items, 'ssssssaafffffff');
 
-    this.service.faqs().subscribe((home: any) => {
-      this.show = true;
-      this.items = home.data;
-      this.items.forEach((element: any) => {
-        return (element.show = false);
-      });
-      this.items[0].show = true;
-      console.log(this.items, 'ssssssaafffffff');
-
-      this.spinner.hide();
-    });
+        this.spinner.hide();
+      },
+      (err) => {
+        this.spinner.hide();
+        this.service.setDataFetched(false);
+      }
+    );
   }
   toggl(item: any) {
     if (item.show == true) {

@@ -520,3 +520,77 @@ img {
   right: 10px;
   cursor: pointer;
 }
+.loading-container {
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.loading-animation {
+  display: inline-block;
+}
+
+.loading-svg {
+  width: 80.592px;
+  height: 80.935px;
+  display: block;
+  animation: restart 5.4s linear infinite;
+}
+
+.path {
+  stroke: #2d5ee6;
+  stroke-width: 1;
+  fill: transparent;
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: draw 1.8s infinite, fill 1.2s infinite 3s;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fill {
+  to {
+    fill: #2d5ee6;
+  }
+}
+
+/* Staggered delays for each path */
+.path-1 {
+  animation-delay: 0s, 1.5s;
+}
+.path-2 {
+  animation-delay: 0.3s, 1.8s;
+}
+.path-3 {
+  animation-delay: 0.6s, 2.1s;
+}
+.path-4 {
+  animation-delay: 0.9s, 2.4s;
+}
+.path-5 {
+  animation-delay: 1.2s, 2.7s;
+}
+.path-6 {
+  animation-delay: 1.5s, 3s;
+}
+.path-7 {
+  animation-delay: 1.8s, 3.3s;
+}
+.path-8 {
+  animation-delay: 2.1s, 3.6s;
+}
+@keyframes restart {
+  0% {
+    opacity: 1;
+  }
+  99% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}

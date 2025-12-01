@@ -8,6 +8,7 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
+import { AppService } from 'src/app/app.service';
 
 @Component({
   selector: 'app-hero',
@@ -20,12 +21,17 @@ export class HeroComponent implements AfterViewInit, OnInit {
   isMobile: boolean = window.innerWidth < 768;
   mobileImage = 'assets/images/home/main-slider/mobileBackground.webp';
   desktopImage = 'assets/images/home/main-slider/desktopBackGround.webp';
-
+  loading = true;
+  constructor(private service: AppService) {}
   ngOnInit(): void {}
   ngAfterViewInit() {
-    this.setBackgroundImage();
+    this.service.getDataFetched().subscribe((loading) => {
+      this.loading = loading;
+      if (this.heroElement) {
+        this.setBackgroundImage();
+      }
+    });
   }
-
   @HostListener('window:resize', ['$event'])
   onResize(event: Event) {
     this.isMobile = window.innerWidth < 768;
@@ -33,13 +39,12 @@ export class HeroComponent implements AfterViewInit, OnInit {
   }
   private setBackgroundImage() {
     const imageUrl = this.isMobile ? this.mobileImage : this.desktopImage;
-    this.heroElement.nativeElement.style.backgroundImage = `url('${imageUrl}')`;
-    // console.log(this.isMobile, 'dsaf');
-
-    if (this.isMobile == false) {
-      this.heroElement.nativeElement.style.backgroundAttachment = 'fixed';
+    if (this.heroElement) {
+      this.heroElement.nativeElement.style.backgroundImage = `url('${imageUrl}')`;
     }
-    // console.log(imageUrl);
+    if (this.isMobile == false) {
+      // this.heroElement.nativeElement.style.backgroundAttachment = 'fixed';
+    }
   }
 
   openWhatsApp() {

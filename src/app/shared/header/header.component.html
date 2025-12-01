@@ -1,118 +1,132 @@
-<div class="position-relative">
-  <header
-    class="desktop-header navbar-inverse"
-    [ngClass]="{
+<div>
+  <div class="position-relative">
+    <header
+      class="desktop-header navbar-inverse"
+      [ngClass]="{
       onHome: onHomePage,
     }"
-  >
-    <!-- [ngStyle]="{ 'background-color': onBlogDetailsPage ? 'transparent' : '' }" -->
-    <div class="container">
-      <div class="row align-items-center d-flex top">
-        <div class="col-md-2">
-          <!-- assets/images/logo.png -->
-          <!-- src\assets\images\new-logo.webp -->
-          <!-- assets/images/logo-new-logo.png -->
-          <img
-            class="logo cursor-pointer"
-            src="assets/images/logo (1).webp"
-            [routerLink]="['/home']"
-            alt="POMAC logo"
-            width="114"
-            height="38"
-            fetchpriority="high"
-            style="object-fit: contain"
-            loading="eager"
-            decoding="async"
-            [ngClass]="{ onHome: onHomePage }"
-          />
-        </div>
-        <div class="col-md-8">
-          <!-- {{route}} -->
-          <ul class="p-0 m-0 list-unstyled d-flex menu-list main-list">
-            <li
-              class="menu-item"
-              [ngClass]="{
+    >
+      <!-- [ngStyle]="{ 'background-color': onBlogDetailsPage ? 'transparent' : '' }" -->
+      <div class="container">
+        <div class="row align-items-center d-flex top">
+          <div class="col-md-2">
+            <!-- assets/images/logo.png -->
+            <!-- src\assets\images\new-logo.webp -->
+            <!-- assets/images/logo-new-logo.png -->
+            <img
+              class="logo cursor-pointer"
+              src="assets/images/logo (1).webp"
+              [routerLink]="['/home']"
+              alt="POMAC logo"
+              width="114"
+              height="38"
+              fetchpriority="high"
+              style="object-fit: contain"
+              loading="eager"
+              decoding="async"
+              [ngClass]="{ onHome: onHomePage }"
+            />
+          </div>
+          <div class="col-md-1"></div>
+          <div class="col-md-6">
+            <!-- {{route}} -->
+            <ul class="p-0 m-0 list-unstyled d-flex menu-list main-list">
+              <li
+                class="menu-item"
+                [ngClass]="{
                 active: url == 'home',
 
               }"
-            >
-              <!-- <a aria-labelledby="pomac" aria-label="pomac" [routerLink]='"."' [fragment]="link">{{link}}</a> -->
-
-              <!-- [routerLink]="'/home'"  -->
-              <!--  [routerLink]="'/home'"  [fragment]="'mainSlider'"  -->
-              <a
-                aria-labelledby="pomac"
-                aria-label="pomac"
-                [routerLink]="['/home']"
-                class="menu-link"
-                [ngStyle]="{ color: onHomePage ? '#fff' : '' }"
-                >{{ "HOME.home" | translate }}</a
               >
-            </li>
-            <!-- Services -->
-            <li
-              class="menu-item"
-              [ngClass]="{
+                <!-- <a aria-labelledby="pomac" aria-label="pomac" [routerLink]='"."' [fragment]="link">{{link}}</a> -->
+
+                <!-- [routerLink]="'/home'"  -->
+                <!--  [routerLink]="'/home'"  [fragment]="'mainSlider'"  -->
+                <a
+                  aria-labelledby="pomac"
+                  aria-label="pomac"
+                  [routerLink]="['/home']"
+                  class="menu-link"
+                  [ngStyle]="{ color: onHomePage ? '#fff' : '' }"
+                  >{{ "HOME.home" | translate }}</a
+                >
+              </li>
+              <!-- Services -->
+              <li
+                class="menu-item"
+                [ngClass]="{
                 active: url == 'our-services',
                 
               }"
-            >
-              <!-- [routerLink]="'/home'" [fragment]="'Services'" -->
-              <a
-                aria-labelledby="pomac"
-                aria-label="pomac"
-                style="cursor: pointer"
-                [routerLink]="'/our-services'"
-                class="menu-link"
-                [ngStyle]="{ color: onHomePage ? '#fff' : '' }"
               >
-                {{ "HOME.services" | translate }}
-              </a>
-            </li>
-            <li class="menu-item" [ngClass]="{ active: url == 'our-work' }">
-              <!--  [routerLink]="'/home'" [fragment]="'projects'"  -->
-              <a
-                aria-labelledby="pomac"
-                aria-label="pomac"
-                [routerLink]="'/our-work'"
-                class="menu-link"
-                [ngStyle]="{ color: onHomePage ? '#fff' : '' }"
-              >
-                {{ "HOME.our_work" | translate }}
-              </a>
-            </li>
-
-            <li class="menu-item" [ngClass]="{ active: url == 'faq' }">
-              <a
-                aria-labelledby="pomac"
-                aria-label="pomac"
-                [routerLink]="'/faq'"
-                class="menu-link"
-                [ngStyle]="{ color: onHomePage ? '#fff' : '' }"
-              >
-                الأسئلة الشائعة
-              </a>
-            </li>
-            <li
-              class="menu-item"
-              [ngClass]="{
-                active: url == 'blog',
-           
-              }"
-            >
-              <span
-                aria-labelledby="pomac"
-                aria-label="pomac"
-                class="menu-link fw-bold soon"
-                [ngStyle]="{ color: onHomePage ? '#fff' : '' }"
-              >
-                المدونة
-                <span style="font-size: 10px; color: rgb(211, 20, 20)"
-                  >(قريبا)</span
+                <!-- [routerLink]="'/home'" [fragment]="'Services'" -->
+                <a
+                  aria-labelledby="pomac"
+                  aria-label="pomac"
+                  style="cursor: pointer"
+                  [routerLink]="'/our-services'"
+                  class="menu-link"
+                  [ngStyle]="{ color: onHomePage ? '#fff' : '' }"
                 >
-              </span>
-            </li>
-            <li class="menu-item">
+                  {{ "HOME.services" | translate }}
+                </a>
+              </li>
+              <li class="menu-item" [ngClass]="{ active: url == 'our-work' }">
+                <!--  [routerLink]="'/home'" [fragment]="'projects'"  -->
+                <a
+                  aria-labelledby="pomac"
+                  aria-label="pomac"
+                  [routerLink]="'/our-work'"
+                  class="menu-link"
+                  [ngStyle]="{ color: onHomePage ? '#fff' : '' }"
+                >
+                  {{ "HOME.our_work" | translate }}
+                </a>
+              </li>
+              <li
+                class="menu-item"
+                [ngClass]="{
+                active: url == 'blog',
+              }"
+              >
+                <span
+                  aria-labelledby="pomac"
+                  aria-label="pomac"
+                  class="menu-link fw-bold position-relative mx-3"
+                  style="cursor: pointer"
+                  [ngStyle]="{ color: onHomePage ? '#fff' : '' }"
+                  [routerLink]="'/blog'"
+                >
+                  المدونة
+                  <!-- <span style="font-size: 10px; color: rgb(211, 20, 20)"
+                  >(قريبا)</span -->
+                  <img
+                    src="assets/new1-ezgif.com-gif-maker (1).gif"
+                    alt="soon"
+                    style="
+                      position: absolute;
+                      top: 0px;
+                      right: 45px;
+                      margin-left: 10px;
+                    "
+                    width="60"
+                    height="60"
+                  />
+                </span>
+              </li>
+              <li class="menu-item" [ngClass]="{ active: url == 'faq' }">
+                <a
+                  aria-labelledby="pomac"
+                  aria-label="pomac"
+                  [routerLink]="'/faq'"
+                  class="menu-link"
+                  [ngStyle]="{ color: onHomePage ? '#fff' : '' }"
+                >
+                  الأسئلة الشائعة
+                </a>
+              </li>
+
+              <!-- <li class="menu-item">
               <span
                 aria-labelledby="pomac"
                 aria-label="pomac"
@@ -124,9 +138,9 @@
                   >(قريبا)</span
                 >
               </span>
-            </li>
+            </li> -->
 
-            <li class="menu-item" [ngClass]="{ active: url == 'jobs' }">
+              <!-- <li class="menu-item" [ngClass]="{ active: url == 'jobs' }">
               <span
                 aria-labelledby="pomac"
                 aria-label="pomac"
@@ -138,148 +152,175 @@
                   >(قريبا)</span
                 >
               </span>
-            </li>
-            <!-- <li class="menu-item">
+            </li> -->
+              <!-- <li class="menu-item">
                         <a aria-labelledby="pomac" aria-label="pomac" [routerLink]="'/about'" (click)="toggle.click()" href="javascript:void(0)"  class="menu-link">{{ 'HOME.about'| translate }}</a>
                     </li>-->
-            <!-- <li class="menu-item">
+              <!-- <li class="menu-item">
                       <a aria-labelledby="pomac" aria-label="pomac" [routerLink]="'/our-work'" (click)="toggle.click()" href="javascript:void(0)"  class="menu-link">{{ 'HOME.our_work'| translate }}</a>
                     </li> -->
-          </ul>
-        </div>
-        <div class="col-md-2">
-          <!-- <a aria-labelledby="pomac" aria-label="pomac"  [routerLink]="'/our-work'" (click)="toggle.click()"  href="javascript:void(0)" >
+            </ul>
+          </div>
+          <div class="col-md-1"></div>
+
+          <div class="col-md-2">
+            <!-- <a aria-labelledby="pomac" aria-label="pomac"  [routerLink]="'/our-work'" (click)="toggle.click()"  href="javascript:void(0)" >
                 <button class="btn btn-primary">
                                    {{ 'HOME.contact_us'| translate }}
                                  </button>
               </a> -->
-          <div class="main">
-            <!-- <a href="https://api.whatsapp.com/send?phone=201094969284"> <img src="assets/images/whatsapp-icon.png" alt="" style="width: 50px; "></a> -->
-            <!-- <a href="https://api.whatsapp.com/send?phone=201094969284" class="botao-wpp">
+            <div class="main">
+              <!-- <a href="https://api.whatsapp.com/send?phone=201094969284"> <img src="assets/images/whatsapp-icon.png" alt="" style="width: 50px; "></a> -->
+              <!-- <a href="https://api.whatsapp.com/send?phone=201094969284" class="botao-wpp">
 
 
                   whatsapp
                   <i class="fa fa-whatsapp"></i>
                </a> -->
-            <a
-              aria-labelledby="pomac"
-              aria-label="pomac"
-              href="https://api.whatsapp.com/send?phone=201094969284"
-              target="_blank"
-            >
-              <button
-                class="float-right cursor-pointer contact-us pointer w-100"
-                [ngClass]="{ blog: onBlogDetailsPage }"
-                *ngIf="showButton"
+              <a
+                aria-labelledby="pomac"
+                aria-label="pomac"
+                href="https://api.whatsapp.com/send?phone=201094969284"
+                target="_blank"
               >
-                احجز إستشارتك مجانية
-              </button>
-            </a>
-            <!-- <div class="_change-lang" [ngSwitch]="translate.currentLang">
+                <button
+                  id="whatsappLink"
+                  class="float-right cursor-pointer contact-us pointer w-100"
+                  [ngClass]="{ blog: onBlogDetailsPage }"
+                  *ngIf="showButton"
+                >
+                  احجز إستشارتك مجانية
+                </button>
+              </a>
+              <!-- <div class="_change-lang" [ngSwitch]="translate.currentLang">
                 <a aria-labelledby="pomac" aria-label="pomac"   *ngSwitchCase="'ar'" class="lang" href="javascript:void(0)" (click)="switchLanguage('en')"><img src="assets/images/us.svg" alt="en"></a>
                 <a aria-labelledby="pomac" aria-label="pomac"  *ngSwitchDefault class="lang" href="javascript:void(0)" (click)="switchLanguage('ar')"><img src="assets/images/sa.svg" alt="ar"></a>
               </div> -->
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </header>
-  <header class="mobile-header" [ngClass]="{ onHome: onHomePage }">
-    <nav class="navbar p-0">
-      <div class="container">
-        <div class="brand">
-          <img
-            class="logo cursor-pointer"
-            src="assets/images/logo (1) (1).webp"
-            [routerLink]="['/home']"
-            alt="POMAC logo"
-            width="114"
-            style="object-fit: contain"
-            height="38"
-            fetchpriority="high"
-            loading="eager"
-            decoding="async"
-          />
-        </div>
-        <div
-          id="toggle"
-          class="toggle"
-          #toggle
-          [class.open]="showMenu"
-          (click)="Toggle()"
-        >
-          <span class="toggle-btn" [class.open]="showMenu"></span>
-        </div>
-        <div class="menu" [class.open]="showMenu">
-          <ul class="main-list" [class.open]="showMenu">
-            <li
-              class="menu-item"
-              [ngClass]="{ active: url == 'home' }"
-              [class.open]="showMenu"
-            >
-              <!-- <a aria-labelledby="pomac" aria-label="pomac" [routerLink]='"."' [fragment]="link">{{link}}</a> -->
-
-              <!-- [routerLink]="'/home'"  -->
-              <a
-                aria-labelledby="pomac"
-                aria-label="pomac"
+    </header>
+    <header class="mobile-header" [ngClass]="{ onHome: onHomePage }">
+      <nav class="navbar p-0">
+        <div class="container">
+          <div class="brand">
+            <img
+              class="logo cursor-pointer"
+              src="assets/images/logo (1) (1).webp"
+              [routerLink]="['/home']"
+              alt="POMAC logo"
+              width="114"
+              style="object-fit: contain"
+              height="38"
+              fetchpriority="high"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <div
+            id="toggle"
+            class="toggle"
+            #toggle
+            [class.open]="showMenu"
+            (click)="Toggle()"
+          >
+            <span class="toggle-btn" [class.open]="showMenu"></span>
+          </div>
+          <div class="menu" [class.open]="showMenu">
+            <ul class="main-list" [class.open]="showMenu">
+              <li
+                class="menu-item"
                 [ngClass]="{ active: url == 'home' }"
-                (click)="closeMenu()"
-                [routerLink]="'/home'"
-                class="menu-link"
+                [class.open]="showMenu"
               >
-                {{ "HOME.home" | translate }}
-                <!-- Home -->
-              </a>
-            </li>
-            <li class="menu-item" [ngClass]="{ active: url == 'our-services' }">
-              <a
-                aria-labelledby="pomac"
-                aria-label="pomac"
-                [routerLink]="'/our-services'"
-                (click)="closeMenu()"
-                class="menu-link"
-                [ngStyle]="{ color: onHomePage ? '#fff' : '' }"
+                <!-- <a aria-labelledby="pomac" aria-label="pomac" [routerLink]='"."' [fragment]="link">{{link}}</a> -->
+
+                <!-- [routerLink]="'/home'"  -->
+                <a
+                  aria-labelledby="pomac"
+                  aria-label="pomac"
+                  [ngClass]="{ active: url == 'home' }"
+                  (click)="closeMenu()"
+                  [routerLink]="'/home'"
+                  class="menu-link"
+                >
+                  {{ "HOME.home" | translate }}
+                  <!-- Home -->
+                </a>
+              </li>
+              <li
+                class="menu-item"
+                [ngClass]="{ active: url == 'our-services' }"
               >
-                {{ "HOME.services" | translate }}
-                <!-- Services -->
-              </a>
-            </li>
-            <li class="menu-item" [ngClass]="{ active: url == 'our-work' }">
-              <a
-                aria-labelledby="pomac"
-                aria-label="pomac"
-                [routerLink]="'/our-work'"
-                (click)="closeMenu()"
-                class="menu-link"
+                <a
+                  aria-labelledby="pomac"
+                  aria-label="pomac"
+                  [routerLink]="'/our-services'"
+                  (click)="closeMenu()"
+                  class="menu-link"
+                  [ngStyle]="{ color: onHomePage ? '#fff' : '' }"
+                >
+                  {{ "HOME.services" | translate }}
+                  <!-- Services -->
+                </a>
+              </li>
+              <li class="menu-item" [ngClass]="{ active: url == 'our-work' }">
+                <a
+                  aria-labelledby="pomac"
+                  aria-label="pomac"
+                  [routerLink]="'/our-work'"
+                  (click)="closeMenu()"
+                  class="menu-link"
+                >
+                  {{ "HOME.our_work" | translate }}
+                  <!-- Our Work -->
+                </a>
+              </li>
+              <li
+                class="menu-item"
+                [ngClass]="{
+                active: url == 'blog',
+              }"
               >
-                {{ "HOME.our_work" | translate }}
-                <!-- Our Work -->
-              </a>
-            </li>
-            <li class="menu-item" [ngClass]="{ active: url == 'faq' }">
-              <a
-                aria-labelledby="pomac"
-                aria-label="pomac"
-                [routerLink]="'/faq'"
-                (click)="closeMenu()"
-                class="menu-link"
-              >
-                الأسئلة الشائعة
-              </a>
-            </li>
-            <li class="menu-item" [ngClass]="{ active: url == 'blog' }">
-              <a
-                aria-labelledby="pomac"
-                aria-label="pomac"
-                (click)="closeMenu()"
-                class="menu-link"
-              >
-                <!-- [ngClass]="{ blogActive: onBlogDetailsPage }" -->
-                المدونة
-              </a>
-            </li>
-            <li class="menu-item">
+                <span
+                  aria-labelledby="pomac"
+                  aria-label="pomac"
+                  class="menu-link fw-bold position-relative mx-3 text-white"
+                  style="cursor: pointer"
+                  (click)="closeMenu()"
+                  [routerLink]="'/blog'"
+                >
+                  المدونة
+                  <!-- <span style="font-size: 10px; color: rgb(211, 20, 20)"
+                  >(قريبا)</span -->
+                  <img
+                    src="assets/new1-ezgif.com-gif-maker (1).gif"
+                    alt="soon"
+                    style="
+                      position: absolute;
+                      top: 0px;
+                      right: 70px;
+                      margin-left: 10px;
+                    "
+                    width="60"
+                    height="60"
+                  />
+                </span>
+              </li>
+              <li class="menu-item" [ngClass]="{ active: url == 'faq' }">
+                <a
+                  aria-labelledby="pomac"
+                  aria-label="pomac"
+                  [routerLink]="'/faq'"
+                  (click)="closeMenu()"
+                  class="menu-link"
+                >
+                  الأسئلة الشائعة
+                </a>
+              </li>
+
+              <!-- <li class="menu-item">
               <span
                 aria-labelledby="pomac"
                 aria-label="pomac"
@@ -287,23 +328,23 @@
               >
                 المصطلحات
               </span>
-            </li>
+            </li> -->
 
-            <li class="menu-item" [ngClass]="{ active: url == 'jobs' }">
+              <!-- <li class="menu-item" [ngClass]="{ active: url == 'jobs' }">
               <a aria-labelledby="pomac" aria-label="pomac" class="menu-link">
                 الوظائف
               </a>
-            </li>
-            <li class="mt-4">
-              <!-- <div class="_change-lang" [ngSwitch]="translate.currentLang">
+            </li> -->
+              <li class="mt-4">
+                <!-- <div class="_change-lang" [ngSwitch]="translate.currentLang">
                       <a aria-labelledby="pomac" aria-label="pomac"   *ngSwitchCase="'ar'" class="lang" href="javascript:void(0)" (click)="switchLanguage('en')">
                         <img src="assets/images/us.svg" alt="en">
                       </a>
                       <a aria-labelledby="pomac" aria-label="pomac"  *ngSwitchDefault class="lang" href="javascript:void(0)" (click)="switchLanguage('ar')"><img src="assets/images/sa.svg" alt="ar"></a>
                     </div> -->
-              <!-- <a href="https://api.whatsapp.com/send?phone=201094969284"> <img src="assets/images/whatsapp-icon.png" alt="" style="width: 50px; "></a> -->
+                <!-- <a href="https://api.whatsapp.com/send?phone=201094969284"> <img src="assets/images/whatsapp-icon.png" alt="" style="width: 50px; "></a> -->
 
-              <!-- <div class="_change-lang" [ngSwitch]="translate.currentLang">
+                <!-- <div class="_change-lang" [ngSwitch]="translate.currentLang">
                       <button class="btn btn-success" *ngSwitchCase="'ar'"  (click)="switchLanguage('en')">
                         <img src="assets/images/us.svg" alt="en"> {{translate.currentLang == 'ar' ? 'الانجليزية' : 'العربية'}}
                       </button>
@@ -312,47 +353,50 @@
                       </button>
                                       </div> -->
 
-              <!-- <a href="https://api.whatsapp.com/send?phone=201094969284" class="botao-wpp">
+                <!-- <a href="https://api.whatsapp.com/send?phone=201094969284" class="botao-wpp">
 
     <i class="fa fa-whatsapp"></i>
     whatsapp
 
  </a> -->
 
-              <!-- <a aria-labelledby="pomac" aria-label="pomac" [routerLink]="'/our-work'" (click)="toggle.click()" href="javascript:void(0)"  class="menu-link"> {{ 'HOME.contact_us'| translate }}</a> -->
+                <!-- <a aria-labelledby="pomac" aria-label="pomac" [routerLink]="'/our-work'" (click)="toggle.click()" href="javascript:void(0)"  class="menu-link"> {{ 'HOME.contact_us'| translate }}</a> -->
 
-              <div class="main text-center m-auto">
-                <a
-                  aria-labelledby="pomac"
-                  aria-label="pomac"
-                  href="https://api.whatsapp.com/send?phone=201094969284"
-                  target="_blank"
-                >
-                  <button class="float-right cursor-pointer contact-us pointer">
-                    استشارة مجانية 100%
-                  </button>
-                </a>
-              </div>
-              <!-- <div class="_change-lang" [ngSwitch]="translate.currentLang">
+                <div class="main text-center m-auto">
+                  <a
+                    aria-labelledby="pomac"
+                    aria-label="pomac"
+                    href="https://api.whatsapp.com/send?phone=201094969284"
+                    target="_blank"
+                  >
+                    <button
+                      class="float-right cursor-pointer contact-us pointer"
+                    >
+                      استشارة مجانية 100%
+                    </button>
+                  </a>
+                </div>
+                <!-- <div class="_change-lang" [ngSwitch]="translate.currentLang">
                       <a aria-labelledby="pomac" aria-label="pomac"   *ngSwitchCase="'ar'" class="lang" href="javascript:void(0)" (click)="switchLanguage('en')"><img src="assets/images/us.svg" alt="en"></a>
                       <a aria-labelledby="pomac" aria-label="pomac"  *ngSwitchDefault class="lang" href="javascript:void(0)" (click)="switchLanguage('ar')"><img src="assets/images/sa.svg" alt="ar"></a>
                     </div>
                     </div> -->
-            </li>
-            <!-- <li class="menu-item">
+              </li>
+              <!-- <li class="menu-item">
                         <a aria-labelledby="pomac" aria-label="pomac" [routerLink]="'/home'" (click)="toggle.click()" href="javascript:void(0)"  class="menu-link">{{ 'HOME.home'| translate }}</a>
                     </li> -->
-            <!-- <li class="menu-item">
+              <!-- <li class="menu-item">
                         <a aria-labelledby="pomac" aria-label="pomac" [routerLink]="'/about'" (click)="toggle.click()" href="javascript:void(0)"  class="menu-link">{{ 'HOME.about'| translate }}</a>
                     </li> -->
-            <!-- Our Work -->
-            <!-- <li class="menu-item">
+              <!-- Our Work -->
+              <!-- <li class="menu-item">
                         <a aria-labelledby="pomac" aria-label="pomac" [routerLink]="'/our-work'" (click)="toggle.click()" href="javascript:void(0)"  class="menu-link">{{ 'HOME.our_work'| translate }}</a>
                     </li> -->
-          </ul>
+            </ul>
+          </div>
         </div>
-      </div>
-    </nav>
-  </header>
+      </nav>
+    </header>
+  </div>
+  <!-- <img src="https://raw.githubusercontent.com/lipis/flag-icons/main/flags/1x1/us.svg" alt=""> -->
 </div>
-<!-- <img src="https://raw.githubusercontent.com/lipis/flag-icons/main/flags/1x1/us.svg" alt=""> -->

@@ -8,41 +8,54 @@ import { environment } from 'src/environments/environment';
 import * as AOS from 'aos';
 var projects = require('src/app/data/projects.json');
 
-
 @Component({
   selector: 'app-our-work',
   templateUrl: './our-work.component.html',
-  styleUrls: ['./our-work.component.scss']
+  styleUrls: ['./our-work.component.scss'],
 })
 export class OurWorkComponent implements OnInit {
   public projects;
-  show:boolean=false;
+  show: boolean = false;
   public baseURL = environment.baseURL;
-
-
-  constructor(public translate: TranslateService,private service:AppService , private spinner:NgxSpinnerService , private router:Router) { }
+  loading: boolean = true;
+  constructor(
+    public translate: TranslateService,
+    private service: AppService,
+    private spinner: NgxSpinnerService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     AOS.init();
-    // this.projects = projects;
-    // console.log(projects)
-    this.getProjects()
+    this.getProjects();
+    this.service.getDataFetched().subscribe((res) => {
+      this.loading = res;
+    });
   }
 
-  getProjects(){
-    this.spinner.show()
-    this.service.projects().pipe(map(res=>res['data'])).subscribe(projects=>{
-
-      console.log(projects)
-      console.log(projects)
-      this.projects = projects;
-     setTimeout(() => {
-      this.show=true;
-     }, 500);
-      this.spinner.hide()
-    })
+  getProjects() {
+    this.spinner.show();
+    this.service
+      .projects()
+      .pipe(map((res) => res['data']))
+      .subscribe(
+        (projects) => {
+          this.service.setDataFetched(false);
+          this.projects = projects;
+          setTimeout(() => {
+            this.show = true;
+          }, 500);
+          this.spinner.hide();
+        },
+        (error) => {
+          this.spinner.hide();
+          this.service.setDataFetched(false);
+        }
+      );
   }
-  openProject(item:any){
-    this.router.navigate(['/our-work',item.id,item.name_EN]);
+  openProject(item: any) {
+    const sourceTitle = item.slug?.trim() || item.name_EN?.trim();
+    if (!sourceTitle) return;
+    this.router.navigate(['/our-work', sourceTitle]);
   }
 }

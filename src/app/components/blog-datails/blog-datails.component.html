@@ -1,112 +1,134 @@
-<section class="blog_details p-0">
-  <div
-    class="bg mb-5"
-    *ngIf="show"
-    style="
-      height: 600px;
-      background-position: center;
-      background-size: cover;
-      background-repeat: no-repeat;
-    "
-    [ngStyle]="{
-      'background-image': 'url(' + baseURL + '/' + blog_details?.image + ')'
-    }"
-  >
-    <div class="container">
-      <p
-        style="margin-top: 400px"
-        class="category badge"
-        [style]="{
-          'background-color': blog_details?.category?.color || '#d2ffff'
-        }"
-      >
-        {{ blog_details?.category?.name_AR }}
-      </p>
-      <h1 class="text-white">
-        {{ blog_details?.title }}
-      </h1>
-      <p class="text-white">
-        <span> {{ blog_details?.created_at | date : "dd/MM/yyyy" }}</span>
-      </p>
-    </div>
-  </div>
-  <div class="container p-0" style="min-height: 100px">
-    <!-- Loading State -->
-    <div class="row" *ngIf="!show">
-      <div class="col-lg-12">
-        <!-- Title Placeholder -->
-        <div
-          class="ph-item"
-          style="border: none; margin-bottom: 30px; margin-top: 100px"
-        >
-          <div class="ph-col-12">
-            <!-- <div class="ph-row">
+<div *ngIf="!loading">
+  <section class="blog_details p-0">
+    <!-- Blog Header with Image -->
+
+    <!-- Main Container -->
+    <div class="container" style="min-height: 100px; margin-top: 150px">
+      <!-- Loading Placeholder -->
+      <div class="row" *ngIf="!show">
+        <div class="col-lg-12">
+          <div
+            class="ph-item"
+            style="border: none; margin-bottom: 30px; margin-top: 100px"
+          >
+            <div class="ph-col-12">
               <div
-                class="ph-col-8 big"
-                style="height: 40px; margin-bottom: 20px"
+                class="ph-picture"
+                style="min-height: 400px; margin-bottom: 30px"
               ></div>
-            </div> -->
-            <!-- Image Placeholder -->
-            <div
-              class="ph-picture"
-              style="min-height: 400px; margin-bottom: 30px"
-            ></div>
-            <!-- Content Placeholder (keep your existing one) -->
-            <div class="ph-row">
-              <div class="ph-col-2 empty big"></div>
-              <div class="ph-col-10 big"></div>
-              <div class="ph-col-8 empty"></div>
-              <div class="ph-col-4"></div>
-              <div class="ph-col-6 empty"></div>
-              <div class="ph-col-6"></div>
-              <div class="ph-col-12"></div>
-              <div class="ph-col-12"></div>
-              <div class="ph-col-12"></div>
-              <div class="ph-col-12"></div>
-              <div class="ph-col-12"></div>
-              <div class="ph-col-12"></div>
-              <div class="ph-col-12"></div>
-              <div class="ph-col-12"></div>
-              <div class="ph-col-12"></div>
-              <div class="ph-col-12"></div>
+              <div class="ph-row" style="will-change: opacity">
+                <div class="ph-col-2 empty big"></div>
+                <div class="ph-col-10 big"></div>
+                <div class="ph-col-8 empty"></div>
+                <div class="ph-col-4"></div>
+                <div class="ph-col-6 empty"></div>
+                <div class="ph-col-6"></div>
+                <div
+                  class="ph-col-12"
+                  *ngFor="let i of [].constructor(4); trackBy: trackByFn"
+                ></div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-
-    <!-- Content State -->
-    <div class="row position-relative" *ngIf="show">
-      <div class="col-lg-8">
-        <!-- Blog Content -->
-        <div
-          class="blog-content mt-5 p-4"
-          [innerHTML]="blog_details?.content"
-          #blogContent
-        ></div>
-      </div>
-
-      <!-- Sidebar -->
-      <div class="col-lg-4 mb-3">
-        <div
-          class="headlines mt-5 p-4 sticky-top"
-          style="top: 100px; z-index: 10"
-        >
-          <h5>جدول المحتويات</h5>
-          <ul>
-            <li *ngFor="let item of blog_details?.headlines">
-              <a href="javascript:void(0)">{{ item }}</a>
-            </li>
-          </ul>
+      <!-- Content View -->
+      <div class="row" *ngIf="show">
+        <div class="col-lg-10 text-center m-auto">
+          <p
+            class="badge text-dark p-1 text-center mb-3"
+            [ngStyle]="{ 'background-color': blog_details?.category?.color }"
+            style="font-size: 16px !important"
+          >
+            {{ blog_details?.category?.name }}
+            {{ blog_details?.category?.name_AR }}
+          </p>
+          <p class="text-muted mb-4 d-flex justify-content-center gap-4">
+            <span
+              >تم النشر :
+              {{ blog_details?.created_at | date : "dd/MM/yyyy" }}</span
+            >
+            .
+            <span
+              >اخر تحديث :
+              {{ blog_details?.created_at | date : "dd/MM/yyyy" }}</span
+            >
+          </p>
+          <h1 class="fw-bold my-3" style="line-height: 1.3">
+            {{ blog_details?.title }}
+          </h1>
         </div>
+        <div class="col-lg-5 col-12 m-auto mb-4">
+          <div
+            class="writer-content d-flex justify-content-between align-items-center"
+          >
+            <div class="writer-details d-flex align-items-center gap-2">
+              <img src="assets/Ali.png" alt="Ali" />
+              <div class="texts d-flex flex-column justify-content-center">
+                <h3 class="m-0">علي الشيخ</h3>
+                <p class="text-muted m-0">المدير التنفيذي لشركة بوماك</p>
+              </div>
+            </div>
+            <div class="writer-links d-flex gap-lg-3 gap-1">
+              <img
+                src="assets/icons/linkedIn.svg"
+                alt="linkedIn"
+                (click)="goToLink('https://www.linkedin.com/in/alialalshikh/')"
+              />
+              <img
+                src="assets/icons/x.svg"
+                alt="X"
+                (click)="goToLink('https://x.com/Ali_alalshikh')"
+              />
+              <a href="mailto:ceo@pomac.info">
+                <img src="assets/icons/Gmail.svg" alt="Gmail"
+              /></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-10 m-auto text-center" #contentCol>
+          <div
+            #blogContent
+            class="blog-content mt-2"
+            [innerHTML]="blog_details?.content"
+          ></div>
+        </div>
+        <div class="col-12">
+          <div class="contact text-center">
+            <img
+              src="assets/images/logo-new-logo.png "
+              alt="POMAC"
+              width="170"
+              class="mb-5"
+            />
+            <h1 class="fw-bold text-white">
+              لا تنتظر اللحظة المثالية، <span class="fw-bold">اصنعها .</span>
+            </h1>
+            <p class="desc">
+              نحوّل <span>أفكارك التقنية</span> إلى
+              <span>شركات مستدامة</span> جاهزة للنمو والاستثمار
+            </p>
+            <a
+              aria-labelledby="pomac"
+              aria-label="pomac"
+              href="https://api.whatsapp.com/send?phone=201094969284"
+              target="_blank"
+            >
+              <button id="whatsappLink" class="btn wave-button">
+                <!-- (click)="openWhatsApp()" -->
+                <span>احجز إستشارتك المجانية</span>
+                <div class="wave"></div></button
+            ></a>
+          </div>
+        </div>
+        <hr />
+        <app-recomended-blogs
+          *ngIf="showRecommendedBlogs"
+          [blogId]="id"
+          (thereIsRecomendedBlogs)="handleRecomendedStatus($event)"
+          [isMobile]="2"
+        ></app-recomended-blogs>
       </div>
-      <hr />
-
-      <app-recomended-blogs
-        *ngIf="showRecommendedBlogs"
-        [blogId]="blog_details?.id"
-        (thereIsRecomendedBlogs)="handleRecomendedStatus($event)"
-      ></app-recomended-blogs>
     </div>
-  </div>
-</section>
+  </section>
+</div>

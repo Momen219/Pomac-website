@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { AppService } from 'src/app/app.service';
 
 @Component({
   selector: 'app-proccess',
@@ -6,6 +7,7 @@ import { Component } from '@angular/core';
   styleUrls: ['./proccess.component.scss'],
 })
 export class ProccessComponent {
+  loading: boolean = true;
   processes: any[] = [
     {
       icon: 'assets/icons/magnifying-glass_5008371 2 (1).webp',
@@ -29,6 +31,11 @@ export class ProccessComponent {
     },
   ];
   baseURL: any;
+  constructor(private service: AppService) {
+    this.service.getDataFetched().subscribe((data) => {
+      this.loading = data;
+    });
+  }
   openWhatsapp() {
     window.open('https://api.whatsapp.com/send?phone=201094969284', '_blank');
   }

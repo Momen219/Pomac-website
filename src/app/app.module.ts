@@ -42,6 +42,12 @@ import { ProccessComponent } from './components/home/proccess/proccess.component
 import { SwiperModule } from 'swiper/angular';
 import { CarouselComponent } from './components/home/carousel/carousel.component';
 import { ServiceWorkerModule } from '@angular/service-worker';
+import { ChoosenBlogsComponent } from './components/home/choosen-blogs/choosen-blogs.component';
+import { ProjectsComponent } from './components/home/projects/projects.component';
+import { ServiceComponentComponent } from './components/home/service-component/service-component.component';
+import { GoalComponent } from './components/home/goal/goal.component';
+import { IdeaComponent } from './components/home/idea/idea.component';
+import { FaqsComponent } from './components/home/faqs/faqs.component';
 
 export function createTranslateLoader(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -67,6 +73,12 @@ registerLocaleData(localeAr);
     RecomendedBlogsComponent,
     ProccessComponent,
     CarouselComponent,
+    ChoosenBlogsComponent,
+    ProjectsComponent,
+    ServiceComponentComponent,
+    GoalComponent,
+    IdeaComponent,
+    FaqsComponent,
   ],
   imports: [
     BrowserModule,

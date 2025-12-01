@@ -1,5 +1,5 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
@@ -10,13 +10,29 @@ export class AppService {
   public brandsService: BehaviorSubject<any> = new BehaviorSubject({});
   // watch data
   // public subject = new Subject<any>();
+  public dataHasBeenFetched = new BehaviorSubject(true);
   public className: any = '';
   private source = new BehaviorSubject(this.className);
+  data: any = new BehaviorSubject(null);
   // private currentLocation = this.locationSource.asObservable();
   // this.locationSource = new BehaviorSubject<any>(JSON.parse(localStorage.getItem('location') || '{}'));
   setScroll(className: any) {
     this.source.next(className);
   }
+  setData(data: any) {
+    this.data.next(data);
+  }
+  getData() {
+    return this.data.asObservable();
+  }
+  setDataFetched(status: any) {
+    this.dataHasBeenFetched.next(status);
+  }
+
+  getDataFetched() {
+    return this.dataHasBeenFetched.asObservable();
+  }
+
   getScroll() {
     return this.source.asObservable();
   }
@@ -86,8 +102,8 @@ export class AppService {
 
     return this.http.get(`${environment.endpoint}/blogs`, { params });
   }
-  blog_details(id: any) {
-    return this.http.get(`${environment.endpoint}/blog/show?blog_id=${id}`);
+  blog_details(slug: any) {
+    return this.http.get(`${environment.endpoint}/blog/show?slug=${slug}`);
   }
   job_details(id: any) {
     return this.http.get(`${environment.endpoint}/job/show?job_id=${id}`);
@@ -105,15 +121,16 @@ export class AppService {
     }
     return this.http.post(`${environment.endpoint}/cv/upload`, formData);
   }
-  project(project_id) {
-    return this.http.get(
-      `${environment.endpoint}/projects/show?project_id=${project_id}`
-    );
+  project(slug) {
+    return this.http.get(`${environment.endpoint}/projects/show?slug=${slug}`);
   }
   contact(form) {
     return this.http.post(`${environment.endpoint}/contact`, form);
   }
   getCategories() {
     return this.http.get(`${environment.endpoint}/blogs-categories`);
+  }
+  getChoosenBlogs() {
+    return this.http.get(`${environment.endpoint}/blogs/favorites`);
   }
 }

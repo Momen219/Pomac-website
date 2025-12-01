@@ -1,67 +1,68 @@
-<div class="ph-item" *ngIf="!show">
-  <div class="ph-col-12">
-    <div class="ph-picture"></div>
+<div>
+  <div class="ph-item" *ngIf="!show">
+    <div class="ph-col-12">
+      <div class="ph-picture"></div>
+    </div>
   </div>
-</div>
-<footer *ngIf="show && setting" style="direction: ltr">
-  <div class="container">
-    <div class="top row" style="position: relative">
-      <div class="social-media">
-        <a
-          aria-labelledby="pomac"
-          aria-label="pomac"
-          href="https://www.behance.net/pomac"
-          *ngIf="setting?.behance"
-          target="_blank"
-        >
-          <img src="assets/images/behance.svg" alt="" />
-        </a>
-        <a
-          aria-labelledby="pomac"
-          aria-label="pomac"
-          [href]="setting?.dribbble"
-          *ngIf="setting?.dribbble"
-          target="_blank"
-        >
-          <img src="assets/images/dribbble.svg" alt="" />
-        </a>
-        <a
-          aria-labelledby="pomac"
-          aria-label="pomac"
-          href="https://web.facebook.com/pomacstudio"
-          *ngIf="setting?.facebook"
-          target="_blank"
-        >
-          <img src="assets/images/facebook.svg" alt="" />
-        </a>
-        <a
-          aria-labelledby="pomac"
-          aria-label="pomac"
-          href="https://twitter.com/Pomac_studio"
-          *ngIf="setting?.twitter"
-          target="_blank"
-        >
-          <img src="assets/images/twitter.svg" alt="" />
-        </a>
-        <a
-          aria-labelledby="pomac"
-          aria-label="pomac"
-          href="https://www.linkedin.com/company/pomacstudio"
-          *ngIf="setting?.linkedin"
-          target="_blank"
-        >
-          <img src="assets/images/linkedin.svg" alt="" />
-        </a>
-      </div>
-      <div class="col-md-5 text-end">
-        <img src="assets/images/adasda.svg" class="w-50 logo" alt="POMAC" />
-        <p class="my-4" style="line-height: 30px">
-          بوماك استوديو شركات ناشئة يمكّن رواد الأعمال من تأسيس شركات تقنية في
-          قطاعات واعدة، حيث يقدم استوديو بوماك مجموعة واسعة من الخدمات المدفوعة
-          التي تحتاجها الشركات التقنية في رحلة التأسيس والتطوير
-        </p>
-        <ul class="titles">
-          <!-- <li>
+  <footer *ngIf="show && setting" style="direction: ltr">
+    <div class="container">
+      <div class="top row" style="position: relative">
+        <div class="social-media">
+          <a
+            aria-labelledby="pomac"
+            aria-label="pomac"
+            href="https://www.behance.net/pomac"
+            *ngIf="setting?.behance"
+            target="_blank"
+          >
+            <img src="assets/images/behance.svg" alt="" />
+          </a>
+          <a
+            aria-labelledby="pomac"
+            aria-label="pomac"
+            [href]="setting?.dribbble"
+            *ngIf="setting?.dribbble"
+            target="_blank"
+          >
+            <img src="assets/images/dribbble.svg" alt="" />
+          </a>
+          <a
+            aria-labelledby="pomac"
+            aria-label="pomac"
+            href="https://web.facebook.com/pomacstudio"
+            *ngIf="setting?.facebook"
+            target="_blank"
+          >
+            <img src="assets/images/facebook.svg" alt="" />
+          </a>
+          <a
+            aria-labelledby="pomac"
+            aria-label="pomac"
+            href="https://twitter.com/Pomac_studio"
+            *ngIf="setting?.twitter"
+            target="_blank"
+          >
+            <img src="assets/images/twitter.svg" alt="" />
+          </a>
+          <a
+            aria-labelledby="pomac"
+            aria-label="pomac"
+            href="https://www.linkedin.com/company/pomacstudio"
+            *ngIf="setting?.linkedin"
+            target="_blank"
+          >
+            <img src="assets/images/linkedin.svg" alt="" />
+          </a>
+        </div>
+        <div class="col-md-5 text-end">
+          <img src="assets/images/adasda.svg" class="w-50 logo" alt="POMAC" />
+          <p class="my-4" style="line-height: 30px">
+            بوماك استوديو شركات ناشئة يمكّن رواد الأعمال من تأسيس شركات تقنية في
+            قطاعات واعدة، حيث يقدم استوديو بوماك مجموعة واسعة من الخدمات
+            المدفوعة التي تحتاجها الشركات التقنية في رحلة التأسيس والتطوير
+          </p>
+          <ul class="titles">
+            <!-- <li>
             <a
               aria-labelledby="pomac"
               aria-label="pomac"
@@ -94,7 +95,7 @@
               {{ setting.phone }}
             </a>
           </li> -->
-          <!-- <li>
+            <!-- <li>
             <a
               aria-labelledby="pomac"
               aria-label="pomac"
@@ -119,7 +120,7 @@
               {{ setting.email }}
             </a>
           </li> -->
-          <!-- <li>
+            <!-- <li>
             <a
               aria-labelledby="pomac"
               aria-label="pomac"
@@ -156,95 +157,90 @@
               {{ setting.address }}
             </a>
           </li> -->
-        </ul>
+          </ul>
+        </div>
+
+        <div class="col-md-4 links text-center">
+          <h2 class="mb-5">تصفح</h2>
+          <ul class="list-unstyled m-0 p-0">
+            <!-- [routerLink]="'/home'" [fragment]="'mainSlider'"  -->
+            <li>
+              <a
+                aria-labelledby="pomac"
+                aria-label="pomac"
+                [routerLink]="['/home']"
+                >{{ "HOME.home" | translate }}</a
+              >
+            </li>
+            <!-- [routerLink]="'/home'" [fragment]="'projects'"  -->
+            <li>
+              <a
+                aria-labelledby="pomac"
+                aria-label="pomac"
+                [routerLink]="'/our-work'"
+              >
+                {{ translate.currentLang == "ar" ? "أعمالنا" : "Our Work" }}
+              </a>
+            </li>
+            <!-- [routerLink]="'/home'" [fragment]="'Services'" -->
+            <li>
+              <a
+                aria-labelledby="pomac"
+                aria-label="pomac"
+                [routerLink]="'/our-services'"
+                >{{ "HOME.services" | translate }}</a
+              >
+            </li>
+
+            <!-- <!-- <li><a aria-labelledby="pomac" aria-label="pomac" [routerLink]="['/about']" href="javascript:void(0)">{{'HOME.about'| translate}}</a></li> -->
+
+            <!-- <li ><a aria-labelledby="pomac" aria-label="pomac" [routerLink]="['/faq']" href="javascript:void(0)">الأسئلة الشائعة</a></li> -->
+            <li>
+              <a
+                aria-labelledby="pomac"
+                aria-label="pomac"
+                data-toggle="tooltip"
+                data-placement="top"
+                title="قريبا"
+              >
+                الوظائف</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="col-md-3 links text-right">
+          <h2 class="mb-5" style="text-align: right !important">
+            مركز المعلومات
+          </h2>
+          <ul class="list-unstyled2 m-0 p-0">
+            <!-- [routerLink]="'/home'" [fragment]="'mainSlider'"  -->
+            <!-- [routerLink]="['/blog']" -->
+            <li>
+              <a
+                aria-labelledby="pomac"
+                aria-label="pomac"
+                data-toggle="tooltip"
+                data-placement="top"
+                routerLink="/blog"
+                >المدونة</a
+              >
+            </li>
+
+            <li>
+              <a
+                aria-labelledby="pomac"
+                aria-label="pomac"
+                [routerLink]="['/faq']"
+                >الأسئلة الشائعة</a
+              >
+            </li>
+            <li>
+              <span aria-labelledby="pomac" aria-label="pomac"> المصطلحات</span>
+            </li>
+          </ul>
+        </div>
       </div>
-
-      <div class="col-md-4 links text-center">
-        <h2 class="mb-5">تصفح</h2>
-        <ul class="list-unstyled m-0 p-0">
-          <!-- [routerLink]="'/home'" [fragment]="'mainSlider'"  -->
-          <li>
-            <a
-              aria-labelledby="pomac"
-              aria-label="pomac"
-              [routerLink]="['/home']"
-              >{{ "HOME.home" | translate }}</a
-            >
-          </li>
-          <!-- [routerLink]="'/home'" [fragment]="'projects'"  -->
-          <li>
-            <a
-              aria-labelledby="pomac"
-              aria-label="pomac"
-              [routerLink]="'/our-work'"
-            >
-              {{ translate.currentLang == "ar" ? "أعمالنا" : "Our Work" }}
-            </a>
-          </li>
-          <!-- [routerLink]="'/home'" [fragment]="'Services'" -->
-          <li>
-            <a
-              aria-labelledby="pomac"
-              aria-label="pomac"
-              [routerLink]="'/our-services'"
-              >{{ "HOME.services" | translate }}</a
-            >
-          </li>
-
-          <!-- <!-- <li><a aria-labelledby="pomac" aria-label="pomac" [routerLink]="['/about']" href="javascript:void(0)">{{'HOME.about'| translate}}</a></li> -->
-
-          <!-- <li ><a aria-labelledby="pomac" aria-label="pomac" [routerLink]="['/faq']" href="javascript:void(0)">الأسئلة الشائعة</a></li> -->
-          <li>
-            <a
-              aria-labelledby="pomac"
-              aria-label="pomac"
-              data-toggle="tooltip"
-              data-placement="top"
-              title="قريبا"
-            >
-              الوظائف</a
-            >
-          </li>
-        </ul>
-      </div>
-      <div class="col-md-3 links text-right">
-        <h2 class="mb-5" style="text-align: right !important">
-          مركز المعلومات
-        </h2>
-        <ul class="list-unstyled2 m-0 p-0">
-          <!-- [routerLink]="'/home'" [fragment]="'mainSlider'"  -->
-          <!-- [routerLink]="['/blog']" -->
-          <li>
-            <a
-              aria-labelledby="pomac"
-              aria-label="pomac"
-              data-toggle="tooltip"
-              data-placement="top"
-              title="قريبا"
-              >المدونة</a
-            >
-          </li>
-          <!-- [routerLink]="'/home'" [fragment]="'projects'"  -->
-
-          <!-- [routerLink]="'/home'" [fragment]="'Services'" -->
-
-          <!-- <!-- <li><a aria-labelledby="pomac" aria-label="pomac" [routerLink]="['/about']" href="javascript:void(0)">{{'HOME.about'| translate}}</a></li> -->
-
-          <li>
-            <a
-              aria-labelledby="pomac"
-              aria-label="pomac"
-              [routerLink]="['/faq']"
-              >الأسئلة الشائعة</a
-            >
-          </li>
-          <li>
-            <span aria-labelledby="pomac" aria-label="pomac"> المصطلحات</span>
-          </li>
-        </ul>
-      </div>
-    </div>
-    <!-- <div class="middle row pt-5">
+      <!-- <div class="middle row pt-5">
             <div class="col-md-4">
                 <img src="assets/images/footer/phone.svg" alt="POMAC">
                 <h5><a aria-labelledby="pomac" aria-label="pomac" href="tel:{{setting?.phone}}">{{setting.phone}}</a> <br> <a aria-labelledby="pomac" aria-label="pomac" href="tel:{{setting.phone}}">{{setting.phone_2}}</a></h5>
@@ -265,17 +261,17 @@
                    href="https://goo.gl/maps/seYWuz5WCVeTbccx5">{{setting.address}}</a></h5>
             </div>
         </div> -->
-    <div class="bottom text-center">
-      <p class="copyright fw-bold m-0">
-        <!-- Copyright @ 2023 POMAC. All rights reserved. -->
-        {{
-          translate.currentLang == "ar"
-            ? "جميع الحقوق محفوظة @ 2024 لدى بوماك."
-            : "Copyright @ 2023 POMAC. All rights reserved."
-        }}
-        <br />
-        <span style="font-size: 12px">V 23.7.25</span>
-      </p>
+      <div class="bottom text-center">
+        <p class="copyright fw-bold m-0">
+          {{
+            translate.currentLang == "ar"
+              ? "جميع الحقوق محفوظة @ من 2021 - 2025 لدى بوماك."
+              : "Copyright @ 2023 POMAC. All rights reserved."
+          }}
+          <br />
+          <span style="font-size: 12px">V 1.12.25</span>
+        </p>
+      </div>
     </div>
-  </div>
-</footer>
+  </footer>
+</div>

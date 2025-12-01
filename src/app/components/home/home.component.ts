@@ -1,6 +1,13 @@
-import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  OnInit,
+  Output,
+  ViewChild,
+  ViewEncapsulation,
+} from '@angular/core';
 import { OwlOptions } from 'ngx-owl-carousel-o';
-import { map } from 'rxjs/operators';
+import { finalize, map } from 'rxjs/operators';
 import { AppService } from 'src/app/app.service';
 import { hexToRgb } from 'src/app/helper/hex-to-rgb';
 import { environment } from 'src/environments/environment';
@@ -24,12 +31,11 @@ var projects = require('src/app/data/projects.json');
 })
 export class HomeComponent implements OnInit {
   section_count = 3;
-  show: boolean = false;
+
   public faqs: any = [];
   public services = [];
   typedStarted = false;
   typedIndex = 0;
-  public projects = [];
   public testimonials: any = [];
   public sliderText = ['Attractive', 'Usable', 'Pretty'];
   public sliderTextArabic = [
@@ -50,6 +56,7 @@ export class HomeComponent implements OnInit {
     talk_ar: 'هيا أخبرنا بها.',
     contact_ar: 'تواصل معنا',
   };
+  homeData: any;
 
   @ViewChild(NgxTypedJsComponent) typed: NgxTypedJsComponent;
   // typedIndex = 0;
@@ -89,7 +96,6 @@ export class HomeComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.getAllHomeData();
     this.route.queryParams.subscribe((params) => {
       this.dir = params['dir'];
     });
@@ -137,6 +143,11 @@ export class HomeComponent implements OnInit {
     setTimeout(() => {
       this.typedStarted = true;
     }, 200); // تقدر تزود حسب تجربتك
+
+    this.service.getData().subscribe((data: any) => {
+      this.homeData = data;
+      console.log(this.homeData, 'Home Data');
+    });
   }
   // public testimonial_slidder: OwlOptions = {
   //   loop: true,
@@ -257,47 +268,7 @@ export class HomeComponent implements OnInit {
   //   dots: false,
   // };
   // servesss
-  getAllHomeData() {
-    this.spinner.show();
-    forkJoin({
-      projects: this.service.homeProjects(),
-      services: this.service.homeServices(),
-      // testimonials: this.service.homeTestimonials(),
-      sections: this.service.homeSections(),
-      faqs: this.service.homeFaqs(),
-    })
-      .pipe(
-        map((res: any) => {
-          return {
-            projects: res.projects['data'],
-            services: res.services['data'],
-            // testimonials: res.testimonials['data'],
-            sections: res.sections['data'],
-            faqs: res.faqs['data'],
-          };
-        })
-      )
-      .subscribe(
-        (result) => {
-          this.projects = result.projects;
-          this.services = result.services;
-          // this.testimonials = result.testimonials;
-          this.sections = result.sections.slice(0, this.section_count);
-          this.totalSections = result.sections;
-          this.faqs = result.faqs.slice(0, 5);
-          this.faqs.forEach((faq) => (faq.show = false));
 
-          this.show = true;
-          this.spinner.hide();
-
-          console.log('كل البيانات:', result);
-        },
-        (err) => {
-          this.spinner.hide();
-          console.error('حدث خطأ أثناء جلب البيانات:', err);
-        }
-      );
-  }
   addsections() {
     console.log(
       'add sections',
@@ -319,14 +290,12 @@ export class HomeComponent implements OnInit {
     // console.log(type)
     // console.log(project , type)
   }
+
   scrollTo(className: string): void {
     const elementList = document.querySelectorAll('.' + className);
     const element = elementList[0] as HTMLElement;
-
     let dims = element.getBoundingClientRect();
     console.log(className);
-    // window.scrollTo(window.scrollX, dims.top - 190);
-
     element.scrollIntoView({ behavior: 'smooth' });
   }
 
