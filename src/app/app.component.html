@@ -44,10 +44,11 @@
       </svg>
     </div>
   </div>
-  <div *ngIf="!loading">
+
+  <div [ngStyle]="{ display: loading ? 'none' : 'block' }">
     <app-header></app-header>
-    <router-outlet></router-outlet>
-    <app-footer [setting]="setting"></app-footer>
+    <router-outlet (loadingIsDone)="loadingDone($event)"></router-outlet>
+    <app-footer></app-footer>
   </div>
   <div *ngIf="!trackingAccepted" class="cookie-banner d-none">
     <!-- <p>نستخدم ملفات تتبع لتحسين تجربتك. هل توافق؟</p>

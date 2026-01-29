@@ -35,7 +35,7 @@ export class AppComponent implements OnInit, AfterViewInit {
   isReloading: boolean = false;
   notTrueVersion: boolean = false;
   reloadNow: boolean = false;
-  loading = false;
+  loading = true;
   homeData: any = [];
   constructor(
     public translate: TranslateService,
@@ -48,15 +48,12 @@ export class AppComponent implements OnInit, AfterViewInit {
   }
   ngAfterViewInit(): void {}
   ngOnInit(): void {
-    // setTimeout(() => {
-    //   this.loading = false;
-    // }, 3000);
-    this.getAllHomeData();
-    this.appService.getDataFetched().subscribe((status) => {
-      this.loading = status;
-      console.log(this.loading, 'Loading');
-    });
-
+    // this.appService.getDataFetched().subscribe((status) => {
+    //   this.loading = status;
+    // });
+    setTimeout(() => {
+      this.loading = false;
+    }, 2500);
     AOS.init({ once: true });
     if (window.location.pathname === '') {
       this.router.navigate(['/home']);
@@ -68,7 +65,6 @@ export class AppComponent implements OnInit, AfterViewInit {
     } else if (accepted === 'false') {
       this.trackingAccepted = true;
     }
-    // Mobile checker
     this.checkMobile();
     window.addEventListener('resize', this.checkMobile.bind(this));
     // Version check
@@ -76,8 +72,7 @@ export class AppComponent implements OnInit, AfterViewInit {
     const savedVersion = localStorage.getItem('appVersion');
     if (savedVersion && savedVersion !== currentVersion) {
       this.notTrueVersion = true;
-      this.isReloading = true; // ✅ عرض شاشة "يرجى الانتظار"
-
+      this.isReloading = true; // ✅ عرض شاشة "يرجى الانتظار"\
       if ('caches' in window) {
         caches.keys().then((names) => {
           names.forEach((name) => caches.delete(name));
@@ -97,37 +92,7 @@ export class AppComponent implements OnInit, AfterViewInit {
       localStorage.setItem('appVersion', currentVersion);
     }
   }
-  getAllHomeData() {
-    forkJoin({
-      blogs: this.appService.getChoosenBlogs(),
-      projects: this.appService.homeProjects(),
-      services: this.appService.homeServices(),
-      sections: this.appService.homeSections(),
-      settings: this.appService.setting(),
-      faqs: this.appService.homeFaqs(),
-    })
-      .pipe(
-        map((res: any) => ({
-          blogs: res.blogs['data'],
-          projects: res.projects['data'],
-          services: res.services['data'],
-          sections: res.sections['data'],
-          faqs: res.faqs['data'],
-          settings: res.settings['data'],
-        }))
-      )
-      .subscribe({
-        next: (data) => {
-          this.appService.setData(data);
-          this.setting = data.settings;
-          console.log(this.homeData, 'Home Data');
-          this.loading = false;
-          this.appService.setDataFetched(false);
-        },
-        error: (err) => {},
-        complete: () => {},
-      });
-  }
+
   acceptTracking() {
     localStorage.setItem('trackingAccepted', 'true');
     this.trackingAccepted = true;
@@ -140,6 +105,9 @@ export class AppComponent implements OnInit, AfterViewInit {
     localStorage.setItem('trackingAccepted', 'false');
     this.trackingAccepted = true;
     // ❌ بدون تفعيل أي تتبع
+  }
+  loadingDone(event: any) {
+    console.log(event, 'event');
   }
   pushTrackingEvent() {
     (window as any).dataLayer = (window as any).dataLayer || [];

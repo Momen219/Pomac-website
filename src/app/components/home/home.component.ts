@@ -60,9 +60,11 @@ export class HomeComponent implements OnInit {
 
   @ViewChild(NgxTypedJsComponent) typed: NgxTypedJsComponent;
   // typedIndex = 0;
+  @Output() loadingIsDone: EventEmitter<string> = new EventEmitter();
   dir: any;
   sections: any = [];
   totalSections: any = [];
+  loading: boolean = true;
   doSmth(index) {
     this.typedIndex = index;
     // console.log(index)
@@ -99,6 +101,8 @@ export class HomeComponent implements OnInit {
     this.route.queryParams.subscribe((params) => {
       this.dir = params['dir'];
     });
+    this.getAllHomeData();
+
     if (this.dir) {
       // this.scrollToService()
       document.getElementById('goToService').click();
@@ -143,11 +147,6 @@ export class HomeComponent implements OnInit {
     setTimeout(() => {
       this.typedStarted = true;
     }, 200); // تقدر تزود حسب تجربتك
-
-    this.service.getData().subscribe((data: any) => {
-      this.homeData = data;
-      console.log(this.homeData, 'Home Data');
-    });
   }
   // public testimonial_slidder: OwlOptions = {
   //   loop: true,
@@ -173,6 +172,35 @@ export class HomeComponent implements OnInit {
   //   },
   //   nav: false,
   // };
+  getAllHomeData() {
+    forkJoin({
+      blogs: this.service.getChoosenBlogs(),
+      projects: this.service.homeProjects(),
+      services: this.service.homeServices(),
+      sections: this.service.homeSections(),
+      settings: this.service.setting(),
+      faqs: this.service.homeFaqs(),
+    })
+      .pipe(
+        map((res: any) => ({
+          blogs: res.blogs['data'],
+          projects: res.projects['data'],
+          services: res.services['data'],
+          sections: res.sections['data'],
+          faqs: res.faqs['data'],
+          settings: res.settings['data'],
+        }))
+      )
+      .subscribe({
+        next: (data) => {
+          this.homeData = data;
+          this.loading = false;
+          console.log(this.homeData, 'homeData asdasd');
+        },
+        error: (err) => {},
+        complete: () => {},
+      });
+  }
   hexToRgb(color, opacity) {
     return hexToRgb(color, opacity);
   }

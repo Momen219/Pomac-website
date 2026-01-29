@@ -33,10 +33,11 @@ export class FooterComponent implements OnInit {
       this.loading = loading;
     });
     console.log(this.setting, 'artarar');
-
-    if (this.setting) {
+    this.service.setting().subscribe((setting: any) => {
+      this.setting = setting?.data;
       this.show = true;
-    }
+      console.log(this.setting, 'settingfooter');
+    });
   }
   // scrollToClassName(className: string) {
   //   console.log(className)

@@ -428,9 +428,15 @@
     </div>
 </section> -->
 <br />
-<app-service-component
-  [serviceData]="homeData?.services"
-></app-service-component>
+<main *ngIf="!loading">
+  <app-service-component
+    [serviceData]="homeData?.services"
+  ></app-service-component>
+  <app-choosen-blogs [blogs]="homeData?.blogs"></app-choosen-blogs>
+  <app-faqs [faqs]="homeData?.faqs"></app-faqs>
+
+  <app-projects [projects]="homeData?.projects"></app-projects>
+</main>
 <!-- <section class="services Services" id="Services" style="min-height: 100vh">
   <div class="container">
     <div class="head">
@@ -720,10 +726,8 @@
     </div>
   </div>
 </section> -->
-<app-projects [projects]="homeData?.projects"></app-projects>
 <!-- <app-goal></app-goal> -->
-<app-choosen-blogs [blogs]="homeData?.blogs"></app-choosen-blogs>
-<app-faqs [faqs]="homeData?.faqs"></app-faqs>
+
 <!-- <section class="testimonials">
   <div class="container">
     <div class="row">
